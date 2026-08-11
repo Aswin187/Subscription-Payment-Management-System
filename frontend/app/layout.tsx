@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SaaS Subscription Portal",
+  title: "Subscription & Payment Management System",
   description: "Subscription & Payment Management System",
 };
 

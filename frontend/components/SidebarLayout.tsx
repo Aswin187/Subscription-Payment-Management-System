@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 'use client';
 
 import React, { useEffect, useState } from 'react';
@@ -90,7 +91,7 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({ children }) => {
           <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center font-bold text-white text-sm shadow-md">
             S
           </div>
-          <span className="font-bold text-lg text-neutral-900 dark:text-white">SaaS Portal</span>
+          <span className="font-bold text-lg text-neutral-900 dark:text-white">Subcription Management</span>
         </div>
         <button
           onClick={() => setIsMobileOpen(!isMobileOpen)}
@@ -113,8 +114,8 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({ children }) => {
               S
             </div>
             <div>
-              <span className="font-bold text-neutral-900 dark:text-white leading-tight">SaaS Portal</span>
-              <p className="text-[10px] text-neutral-500 font-bold uppercase tracking-wider">Sub Management</p>
+              <span className="font-bold text-neutral-900 dark:text-white leading-tight">Subcription Management</span>
+              {/* <p className="text-[10px] text-neutral-500 font-bold uppercase tracking-wider">Sub Management</p> */}
             </div>
           </div>
 

@@ -73,4 +73,5 @@ export interface DashboardStats {
   successfulPayments: number;
   failedPayments: number;
   chartData: Array<{ date: string; amount: number }>;
+  planDistribution: { Basic: number; Pro: number; Enterprise: number };
 }

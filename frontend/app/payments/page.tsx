@@ -10,6 +10,7 @@ import LoadingState from '../../components/ui/LoadingState';
 import EmptyState from '../../components/ui/EmptyState';
 import ErrorState from '../../components/ui/ErrorState';
 import { Payment } from '../../types';
+import { useCacheStore } from '../../store/cacheStore';
 import api from '../../services/api';
 import { Eye } from 'lucide-react';
 
@@ -22,9 +23,19 @@ export default function PaymentsPage() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
-  const fetchPayments = async () => {
-    setLoading(true);
-    setError(null);
+  const { get: getCache, set: setCache } = useCacheStore();
+
+  const fetchPayments = async (useCache = true) => {
+    const cacheKey = `/payments?page=${page}`;
+    if (useCache) {
+      const cached = getCache(cacheKey);
+      if (cached) {
+        setPayments(cached.data);
+        if (cached.totalPages) setTotalPages(cached.totalPages);
+        setLoading(false);
+      }
+    }
+
     try {
       const response = await api.get('/payments', {
         params: { page, limit: 10 },
@@ -32,15 +43,19 @@ export default function PaymentsPage() {
       const { payments: list, pagination } = response.data.data;
       setPayments(list);
       setTotalPages(pagination.totalPages);
+      setCache(cacheKey, list, pagination.totalPages);
+      setError(null);
     } catch (err: any) {
-      setError('Failed to fetch payment history logs.');
+      if (payments.length === 0) {
+        setError('Failed to fetch payment history logs.');
+      }
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchPayments();
+    fetchPayments(true);
   }, [page]);
 
   const columns = [

@@ -13,6 +13,7 @@ import EmptyState from '../../components/ui/EmptyState';
 import ErrorState from '../../components/ui/ErrorState';
 import { Subscription, Customer, Plan } from '../../types';
 import api from '../../services/api';
+import { useCacheStore } from '../../store/cacheStore';
 import { useAuthStore } from '../../store/authStore';
 import { Plus, Eye } from 'lucide-react';
 
@@ -36,9 +37,19 @@ export default function SubscriptionsPage() {
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
 
-  const fetchSubscriptions = async () => {
-    setLoading(true);
-    setError(null);
+  const { get: getCache, set: setCache, invalidate } = useCacheStore();
+
+  const fetchSubscriptions = async (useCache = true) => {
+    const cacheKey = `/subscriptions?page=${page}`;
+    if (useCache) {
+      const cached = getCache(cacheKey);
+      if (cached) {
+        setSubscriptions(cached.data);
+        if (cached.totalPages) setTotalPages(cached.totalPages);
+        setLoading(false);
+      }
+    }
+
     try {
       const response = await api.get('/subscriptions', {
         params: { page, limit: 10 },
@@ -46,23 +57,43 @@ export default function SubscriptionsPage() {
       const { subscriptions: list, pagination } = response.data.data;
       setSubscriptions(list);
       setTotalPages(pagination.totalPages);
+      setCache(cacheKey, list, pagination.totalPages);
+      setError(null);
     } catch (err: any) {
-      setError('Failed to fetch subscriptions list.');
+      if (subscriptions.length === 0) {
+        setError('Failed to fetch subscriptions list.');
+      }
     } finally {
       setLoading(false);
     }
   };
 
   const fetchMetadata = async () => {
-    try {
-      // Fetch plans from DB
-      const plansRes = await api.get('/subscriptions/plans');
-      setPlans(plansRes.data.data);
+    const cacheKeyPlans = '/metadata/plans';
+    const cacheKeyCustomers = '/metadata/customers';
+    
+    const cachedPlans = getCache(cacheKeyPlans, 300000); // 5 mins TTL
+    const cachedCustomers = getCache(cacheKeyCustomers, 300000);
 
-      // Fetch customers for dropdown if Admin/Manager
-      if (user?.role !== 'CUSTOMER') {
+    if (cachedPlans) {
+      setPlans(cachedPlans.data);
+    }
+    if (cachedCustomers && user?.role !== 'CUSTOMER') {
+      setCustomers(cachedCustomers.data);
+    }
+
+    try {
+      if (!cachedPlans) {
+        const plansRes = await api.get('/subscriptions/plans');
+        setPlans(plansRes.data.data);
+        setCache(cacheKeyPlans, plansRes.data.data);
+      }
+
+      if (user?.role !== 'CUSTOMER' && !cachedCustomers) {
         const custRes = await api.get('/customers', { params: { limit: 100 } });
-        setCustomers(custRes.data.data.customers.filter((c: Customer) => c.status === 'ACTIVE'));
+        const activeCustomers = custRes.data.data.customers.filter((c: Customer) => c.status === 'ACTIVE');
+        setCustomers(activeCustomers);
+        setCache(cacheKeyCustomers, activeCustomers);
       }
     } catch (err) {
       console.error('Failed to load plans/customers metadata:', err);
@@ -70,7 +101,7 @@ export default function SubscriptionsPage() {
   };
 
   useEffect(() => {
-    fetchSubscriptions();
+    fetchSubscriptions(true);
   }, [page]);
 
   useEffect(() => {
@@ -98,11 +129,15 @@ export default function SubscriptionsPage() {
 
     try {
       await api.post('/subscriptions', { customerId, planId });
+      invalidate('/subscriptions');
+      invalidate('/customers');
+      invalidate('/dashboard');
+      invalidate('/metadata/customers');
       setIsModalOpen(false);
       setSelectedCustomerId('');
       setSelectedPlanId('');
       setPage(1);
-      fetchSubscriptions();
+      fetchSubscriptions(false);
     } catch (err: any) {
       setCreateError(err.response?.data?.message || 'Failed to create subscription.');
     } finally {

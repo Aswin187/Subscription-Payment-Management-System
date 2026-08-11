@@ -14,6 +14,7 @@ import ErrorState from '../../components/ui/ErrorState';
 import ConfirmDialog from '../../components/ui/ConfirmDialog';
 import { Customer } from '../../types';
 import api from '../../services/api';
+import { useCacheStore } from '../../store/cacheStore';
 import { useAuthStore } from '../../store/authStore';
 import { Plus, Search, Eye, Edit2, Trash2 } from 'lucide-react';
 
@@ -33,9 +34,19 @@ export default function CustomersPage() {
   const [deleteId, setDeleteId] = useState<number | null>(null);
   const [deleting, setDeleting] = useState(false);
 
-  const fetchCustomers = async () => {
-    setLoading(true);
-    setError(null);
+  const { get: getCache, set: setCache, invalidate } = useCacheStore();
+
+  const fetchCustomers = async (useCache = true) => {
+    const cacheKey = `/customers?page=${page}&search=${search}&status=${status}`;
+    if (useCache) {
+      const cached = getCache(cacheKey);
+      if (cached) {
+        setCustomers(cached.data);
+        if (cached.totalPages) setTotalPages(cached.totalPages);
+        setLoading(false);
+      }
+    }
+
     try {
       const response = await api.get('/customers', {
         params: {
@@ -48,21 +59,25 @@ export default function CustomersPage() {
       const { customers: list, pagination } = response.data.data;
       setCustomers(list);
       setTotalPages(pagination.totalPages);
+      setCache(cacheKey, list, pagination.totalPages);
+      setError(null);
     } catch (err: any) {
-      setError('Failed to fetch customers list.');
+      if (customers.length === 0) {
+        setError('Failed to fetch customers list.');
+      }
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchCustomers();
+    fetchCustomers(true);
   }, [page, status]); // Re-fetch on page/status update
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setPage(1);
-    fetchCustomers();
+    fetchCustomers(false);
   };
 
   const handleDelete = async () => {
@@ -70,6 +85,8 @@ export default function CustomersPage() {
     setDeleting(true);
     try {
       await api.delete(`/customers/${deleteId}`);
+      invalidate('/customers');
+      invalidate('/dashboard');
       setCustomers(customers.filter((c) => c.id !== deleteId));
       setDeleteId(null);
     } catch (err: any) {

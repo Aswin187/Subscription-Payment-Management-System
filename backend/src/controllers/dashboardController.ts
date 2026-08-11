@@ -32,6 +32,12 @@ export const getDashboardStats = async (req: AuthenticatedRequest, res: Response
       .sort((a, b) => a.date.localeCompare(b.date))
       .slice(-7); // Last 7 days with revenue
 
+    const planDistribution = {
+      Basic: await Subscription.count({ where: { plan: 'Basic', status: 'ACTIVE' } }),
+      Pro: await Subscription.count({ where: { plan: 'Pro', status: 'ACTIVE' } }),
+      Enterprise: await Subscription.count({ where: { plan: 'Enterprise', status: 'ACTIVE' } }),
+    };
+
     return res.status(200).json({
       success: true,
       data: {
@@ -41,6 +47,7 @@ export const getDashboardStats = async (req: AuthenticatedRequest, res: Response
         successfulPayments,
         failedPayments,
         chartData,
+        planDistribution,
       },
     });
   } catch (error) {

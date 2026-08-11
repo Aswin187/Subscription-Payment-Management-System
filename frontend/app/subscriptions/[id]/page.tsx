@@ -12,6 +12,7 @@ import ConfirmDialog from '../../../components/ui/ConfirmDialog';
 import Modal from '../../../components/ui/Modal';
 import { Subscription } from '../../../types';
 import api from '../../../services/api';
+import { useCacheStore } from '../../../store/cacheStore';
 import Link from 'next/link';
 import { ArrowLeft, CreditCard, XSquare, CheckCircle } from 'lucide-react';
 
@@ -42,21 +43,35 @@ export default function SubscriptionDetailsPage() {
     message: '',
   });
 
-  const fetchDetails = async () => {
-    setLoading(true);
-    setError(null);
+  const { get: getCache, set: setCache, invalidate } = useCacheStore();
+
+  const fetchDetails = async (useCache = true) => {
+    const cacheKey = `/subscriptions/${id}`;
+    if (useCache) {
+      const cached = getCache(cacheKey);
+      if (cached) {
+        setSubscription(cached.data);
+        setLoading(false);
+      }
+    }
+
     try {
       const response = await api.get(`/subscriptions/${id}`);
-      setSubscription(response.data.data);
+      const data = response.data.data;
+      setSubscription(data);
+      setCache(cacheKey, data);
+      setError(null);
     } catch (err: any) {
-      setError('Failed to load subscription details.');
+      if (!subscription) {
+        setError('Failed to load subscription details.');
+      }
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchDetails();
+    fetchDetails(true);
   }, [id]);
 
   const handlePayment = async () => {
@@ -77,13 +92,19 @@ export default function SubscriptionDetailsPage() {
               razorpay_payment_id: `pay_mock_${Math.random().toString(36).substring(2, 11)}`,
               razorpay_signature: 'mock_signature',
             });
+            
+            invalidate('/subscriptions');
+            invalidate(`/subscriptions/${id}`);
+            invalidate('/payments');
+            invalidate('/dashboard');
+            
             setNotification({
               isOpen: true,
               type: 'success',
               title: 'Checkout Successful',
               message: 'Your mock payment was captured successfully and the subscription has been upgraded to ACTIVE.',
             });
-            fetchDetails();
+            fetchDetails(false);
           } catch (err) {
             setNotification({
               isOpen: true,
@@ -112,13 +133,19 @@ export default function SubscriptionDetailsPage() {
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
               });
+              
+              invalidate('/subscriptions');
+              invalidate(`/subscriptions/${id}`);
+              invalidate('/payments');
+              invalidate('/dashboard');
+
               setNotification({
                 isOpen: true,
                 type: 'success',
                 title: 'Payment Confirmed',
                 message: 'Your payment was successfully verified and the subscription has been activated!',
               });
-              fetchDetails();
+              fetchDetails(false);
             } catch (err) {
               setNotification({
                 isOpen: true,
@@ -161,6 +188,11 @@ export default function SubscriptionDetailsPage() {
     setCancelling(true);
     try {
       await api.put(`/subscriptions/${id}/cancel`);
+      
+      invalidate('/subscriptions');
+      invalidate(`/subscriptions/${id}`);
+      invalidate('/dashboard');
+
       setCancelOpen(false);
       setNotification({
         isOpen: true,
@@ -168,7 +200,7 @@ export default function SubscriptionDetailsPage() {
         title: 'Subscription Cancelled',
         message: 'Your subscription contract has been cancelled successfully.',
       });
-      fetchDetails();
+      fetchDetails(false);
     } catch (err: any) {
       setNotification({
         isOpen: true,

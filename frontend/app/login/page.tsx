@@ -78,7 +78,7 @@ export default function LoginPage() {
                 S
               </div>
               <span className="text-lg font-semibold tracking-tight text-neutral-900 dark:text-white">
-                Subscript
+                Subcription Management
               </span>
             </div>
           </div>
@@ -122,7 +122,7 @@ export default function LoginPage() {
           </div>
 
           <p className="text-xs text-neutral-450 dark:text-neutral-600">
-            © {new Date().getFullYear()} Subscript. All rights reserved.
+            © {new Date().getFullYear()} Subcription Management. All rights reserved.
           </p>
         </section>
 
