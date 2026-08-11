@@ -113,24 +113,24 @@ export default function SubscriptionsPage() {
   const columns = [
     {
       header: 'ID',
-      accessor: (row: Subscription) => <span className="font-semibold text-neutral-400">#{row.id}</span>,
+      accessor: (row: Subscription) => <span className="font-semibold text-neutral-500 dark:text-neutral-400">#{row.id}</span>,
     },
     {
       header: 'Customer',
       accessor: (row: Subscription) => (
         <div>
-          <div className="font-bold text-neutral-200">{row.customer?.name || '—'}</div>
+          <div className="font-bold text-neutral-800 dark:text-neutral-200">{row.customer?.name || '—'}</div>
           <div className="text-xs text-neutral-500 mt-0.5">{row.customer?.email || '—'}</div>
         </div>
       ),
     },
     {
       header: 'Plan Tier',
-      accessor: (row: Subscription) => <span className="font-bold text-white">{row.plan}</span>,
+      accessor: (row: Subscription) => <span className="font-bold text-neutral-900 dark:text-white">{row.plan}</span>,
     },
     {
       header: 'Amount',
-      accessor: (row: Subscription) => <span className="text-indigo-300 font-semibold">₹{row.amount}</span>,
+      accessor: (row: Subscription) => <span className="text-indigo-650 dark:text-indigo-300 font-bold">₹{row.amount}</span>,
     },
     {
       header: 'Status',
@@ -150,7 +150,7 @@ export default function SubscriptionsPage() {
     {
       header: 'Billing Cycle',
       accessor: (row: Subscription) => (
-        <div className="text-xs text-neutral-400">
+        <div className="text-xs text-neutral-600 dark:text-neutral-400 font-semibold">
           <div>Start: {row.startDate ? new Date(row.startDate).toLocaleDateString() : '—'}</div>
           <div className="mt-0.5 text-neutral-500">Next: {row.nextBillingDate ? new Date(row.nextBillingDate).toLocaleDateString() : '—'}</div>
         </div>
@@ -175,8 +175,8 @@ export default function SubscriptionsPage() {
         {/* Title bar */}
         <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-extrabold text-white tracking-tight">Subscriptions</h1>
-            <p className="text-sm text-neutral-400 mt-1">Monitor billing cycles, status changes, and plans.</p>
+            <h1 className="text-3xl font-extrabold text-neutral-900 dark:text-white tracking-tight">Subscriptions</h1>
+            <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Monitor billing cycles, status changes, and plans.</p>
           </div>
           {user?.role !== 'CUSTOMER' && (
             <Button className="flex items-center gap-2" onClick={() => setIsModalOpen(true)}>
@@ -208,9 +208,9 @@ export default function SubscriptionsPage() {
             <Table columns={columns} data={subscriptions} keyExtractor={(s) => s.id} />
             
             {totalPages > 1 && (
-              <div className="flex items-center justify-between border-t border-neutral-900 pt-4 mt-4">
+              <div className="flex items-center justify-between border-t border-neutral-200 dark:border-neutral-900 pt-4 mt-4 transition-colors">
                 <span className="text-xs text-neutral-500">
-                  Page <span className="text-neutral-300 font-semibold">{page}</span> of <span className="text-neutral-300 font-semibold">{totalPages}</span>
+                  Page <span className="text-neutral-700 dark:text-neutral-300 font-bold">{page}</span> of <span className="text-neutral-700 dark:text-neutral-300 font-bold">{totalPages}</span>
                 </span>
                 <div className="flex gap-2">
                   <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>
@@ -253,8 +253,8 @@ export default function SubscriptionsPage() {
               />
             ) : (
               <div className="flex flex-col gap-1.5">
-                <span className="text-xs font-semibold text-neutral-400 uppercase tracking-wide">Customer Account</span>
-                <div className="bg-neutral-950 px-4 py-3 rounded-xl border border-neutral-850 text-sm text-neutral-300 font-medium">
+                <span className="text-xs font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-wide">Customer Account</span>
+                <div className="bg-neutral-55 dark:bg-neutral-950 px-4 py-3 rounded-xl border border-neutral-200 dark:border-neutral-850 text-sm text-neutral-800 dark:text-neutral-300 font-medium">
                   {user.name} ({user.email})
                 </div>
               </div>
@@ -270,7 +270,7 @@ export default function SubscriptionsPage() {
               ]}
             />
 
-            <div className="flex justify-end gap-3 mt-4 border-t border-neutral-800/60 pt-5">
+            <div className="flex justify-end gap-3 mt-4 border-t border-neutral-200 dark:border-neutral-800/60 pt-5">
               <Button
                 type="button"
                 variant="ghost"

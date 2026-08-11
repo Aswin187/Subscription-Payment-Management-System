@@ -82,20 +82,20 @@ export default function CustomersPage() {
   const columns = [
     {
       header: 'ID',
-      accessor: (row: Customer) => <span className="font-semibold text-neutral-400">#{row.id}</span>,
+      accessor: (row: Customer) => <span className="font-semibold text-neutral-500 dark:text-neutral-400">#{row.id}</span>,
     },
     {
       header: 'Customer Details',
       accessor: (row: Customer) => (
         <div>
-          <div className="font-bold text-neutral-200">{row.name}</div>
+          <div className="font-bold text-neutral-800 dark:text-neutral-200">{row.name}</div>
           <div className="text-xs text-neutral-500 mt-0.5">{row.email}</div>
         </div>
       ),
     },
     {
       header: 'Phone Number',
-      accessor: (row: Customer) => <span className="text-neutral-300">{row.phone || '—'}</span>,
+      accessor: (row: Customer) => <span className="text-neutral-700 dark:text-neutral-300 font-semibold">{row.phone || '—'}</span>,
     },
     {
       header: 'Status',
@@ -116,7 +116,7 @@ export default function CustomersPage() {
             </Button>
           </Link>
           <Link href={`/customers/${row.id}/edit`}>
-            <Button variant="ghost" size="sm" className="p-2 text-indigo-400 hover:text-indigo-300">
+            <Button variant="ghost" size="sm" className="p-2 text-indigo-655 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300">
               <Edit2 size={15} />
             </Button>
           </Link>
@@ -124,7 +124,7 @@ export default function CustomersPage() {
             <Button
               variant="ghost"
               size="sm"
-              className="p-2 text-rose-400 hover:text-rose-300"
+              className="p-2 text-rose-600 dark:text-rose-400 hover:text-rose-505 dark:hover:text-rose-300"
               onClick={() => setDeleteId(row.id)}
             >
               <Trash2 size={15} />
@@ -142,8 +142,8 @@ export default function CustomersPage() {
         {/* Page Title & Action */}
         <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-extrabold text-white tracking-tight">Customer Directory</h1>
-            <p className="text-sm text-neutral-400 mt-1">Manage tenant customer profiles, statuses, and history.</p>
+            <h1 className="text-3xl font-extrabold text-neutral-900 dark:text-white tracking-tight transition-colors">Customer Directory</h1>
+            <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1 transition-colors">Manage tenant customer profiles, statuses, and history.</p>
           </div>
           <Link href="/customers/new">
             <Button className="flex items-center gap-2">
@@ -154,7 +154,7 @@ export default function CustomersPage() {
         </div>
 
         {/* Search and Filters Bar */}
-        <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-4 bg-neutral-950/40 p-4 border border-neutral-900 rounded-2xl">
+        <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-4 bg-white dark:bg-neutral-950/40 p-4 border border-neutral-250 dark:border-neutral-900 rounded-3xl transition-colors">
           <div className="flex-1 flex gap-2">
             <Input
               placeholder="Search by name, email, or phone..."
@@ -202,9 +202,9 @@ export default function CustomersPage() {
             
             {/* Pagination controls */}
             {totalPages > 1 && (
-              <div className="flex items-center justify-between border-t border-neutral-900 pt-4 mt-4">
+              <div className="flex items-center justify-between border-t border-neutral-200 dark:border-neutral-900 pt-4 mt-4 transition-colors">
                 <span className="text-xs text-neutral-500">
-                  Page <span className="text-neutral-300 font-semibold">{page}</span> of <span className="text-neutral-300 font-semibold">{totalPages}</span>
+                  Page <span className="text-neutral-750 dark:text-neutral-300 font-bold">{page}</span> of <span className="text-neutral-750 dark:text-neutral-300 font-bold">{totalPages}</span>
                 </span>
                 <div className="flex gap-2">
                   <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>

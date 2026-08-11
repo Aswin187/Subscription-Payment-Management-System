@@ -15,14 +15,14 @@ export const Button: React.FC<ButtonProps> = ({
   disabled,
   ...props
 }) => {
-  const baseStyle = 'inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-neutral-900 disabled:opacity-50 disabled:cursor-not-allowed';
+  const baseStyle = 'inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-neutral-900 disabled:opacity-50 disabled:cursor-not-allowed';
 
   const variants = {
     primary: 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-600/10 focus:ring-indigo-500',
-    secondary: 'bg-neutral-800 hover:bg-neutral-700 text-neutral-100 border border-neutral-700 focus:ring-neutral-500',
+    secondary: 'bg-neutral-100 hover:bg-neutral-200 text-neutral-800 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-neutral-100 border border-neutral-350 dark:border-neutral-700 focus:ring-neutral-500',
     danger: 'bg-rose-600 hover:bg-rose-700 text-white shadow-sm shadow-rose-600/10 focus:ring-rose-500',
-    ghost: 'hover:bg-neutral-850 text-neutral-300 focus:ring-neutral-500',
-    outline: 'border border-neutral-700 hover:bg-neutral-800 hover:text-white text-neutral-300 focus:ring-neutral-500',
+    ghost: 'hover:bg-neutral-100 dark:hover:bg-neutral-850 text-neutral-600 dark:text-neutral-300 focus:ring-indigo-500',
+    outline: 'border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-850 dark:hover:text-white text-neutral-600 dark:text-neutral-300 focus:ring-indigo-500',
   };
 
   const sizes = {

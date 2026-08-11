@@ -46,28 +46,28 @@ export default function PaymentsPage() {
   const columns = [
     {
       header: 'ID',
-      accessor: (row: Payment) => <span className="font-semibold text-neutral-400">#{row.id}</span>,
+      accessor: (row: Payment) => <span className="font-semibold text-neutral-500 dark:text-neutral-400">#{row.id}</span>,
     },
     {
       header: 'Customer',
       accessor: (row: Payment) => (
         <div>
-          <div className="font-bold text-neutral-200">{row.customer?.name || '—'}</div>
+          <div className="font-bold text-neutral-800 dark:text-neutral-200">{row.customer?.name || '—'}</div>
           <div className="text-xs text-neutral-500 mt-0.5">{row.customer?.email || '—'}</div>
         </div>
       ),
     },
     {
       header: 'Razorpay order ID',
-      accessor: (row: Payment) => <span className="font-mono text-xs text-neutral-400">{row.orderId}</span>,
+      accessor: (row: Payment) => <span className="font-mono text-xs text-neutral-600 dark:text-neutral-400">{row.orderId}</span>,
     },
     {
       header: 'Razorpay payment ID',
-      accessor: (row: Payment) => <span className="font-mono text-xs text-neutral-400">{row.paymentId || '—'}</span>,
+      accessor: (row: Payment) => <span className="font-mono text-xs text-neutral-600 dark:text-neutral-400">{row.paymentId || '—'}</span>,
     },
     {
       header: 'Amount',
-      accessor: (row: Payment) => <span className="text-indigo-300 font-semibold">₹{row.amount}</span>,
+      accessor: (row: Payment) => <span className="text-indigo-650 dark:text-indigo-300 font-bold">₹{row.amount}</span>,
     },
     {
       header: 'Status',
@@ -81,7 +81,7 @@ export default function PaymentsPage() {
     {
       header: 'Date',
       accessor: (row: Payment) => (
-        <span className="text-neutral-500">
+        <span className="text-neutral-550 dark:text-neutral-500 font-semibold">
           {new Date(row.createdAt).toLocaleDateString()}
         </span>
       ),
@@ -103,8 +103,8 @@ export default function PaymentsPage() {
     <SidebarLayout>
       <div className="flex flex-col gap-6">
         <div>
-          <h1 className="text-3xl font-extrabold text-white tracking-tight">Payments & Invoices</h1>
-          <p className="text-sm text-neutral-400 mt-1">Audit billing transactions, checkout details, and statuses.</p>
+          <h1 className="text-3xl font-extrabold text-neutral-900 dark:text-white tracking-tight">Payments & Invoices</h1>
+          <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Audit billing transactions, checkout details, and statuses.</p>
         </div>
 
         {/* Content */}
@@ -122,9 +122,9 @@ export default function PaymentsPage() {
             <Table columns={columns} data={payments} keyExtractor={(p) => p.id} />
             
             {totalPages > 1 && (
-              <div className="flex items-center justify-between border-t border-neutral-900 pt-4 mt-4">
+              <div className="flex items-center justify-between border-t border-neutral-200 dark:border-neutral-900 pt-4 mt-4 transition-colors">
                 <span className="text-xs text-neutral-500">
-                  Page <span className="text-neutral-300 font-semibold">{page}</span> of <span className="text-neutral-300 font-semibold">{totalPages}</span>
+                  Page <span className="text-neutral-700 dark:text-neutral-300 font-bold">{page}</span> of <span className="text-neutral-700 dark:text-neutral-300 font-bold">{totalPages}</span>
                 </span>
                 <div className="flex gap-2">
                   <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>

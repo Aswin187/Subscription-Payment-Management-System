@@ -200,27 +200,27 @@ export default function SubscriptionDetailsPage() {
   return (
     <SidebarLayout>
       <div className="flex flex-col gap-8 max-w-3xl">
-        <Link href="/subscriptions" className="flex items-center gap-2 text-xs font-semibold text-neutral-400 hover:text-white uppercase tracking-wider transition-colors w-fit">
+        <Link href="/subscriptions" className="flex items-center gap-2 text-xs font-semibold text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white uppercase tracking-wider transition-colors w-fit">
           <ArrowLeft size={14} />
           Back to list
         </Link>
 
         <div>
-          <h1 className="text-3xl font-extrabold text-white tracking-tight">Subscription Profile</h1>
-          <p className="text-sm text-neutral-400 mt-1">Review active tiers, bill dates, and customer details.</p>
+          <h1 className="text-3xl font-extrabold text-neutral-900 dark:text-white tracking-tight transition-colors">Subscription Profile</h1>
+          <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1 transition-colors">Review active tiers, bill dates, and customer details.</p>
         </div>
 
         <Card>
-          <div className="flex flex-col gap-6 divide-y divide-neutral-850">
+          <div className="flex flex-col gap-6 divide-y divide-neutral-200 dark:divide-neutral-850">
             {/* Customer info */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-2">
               <div>
-                <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wide">Customer Account</p>
-                <p className="text-lg font-bold text-white mt-1">{subscription.customer?.name || '—'}</p>
-                <p className="text-sm text-neutral-400 mt-0.5">{subscription.customer?.email || '—'}</p>
+                <p className="text-xs font-bold text-neutral-500 uppercase tracking-wide transition-colors">Customer Account</p>
+                <p className="text-lg font-bold text-neutral-900 dark:text-white mt-1 transition-colors">{subscription.customer?.name || '—'}</p>
+                <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-0.5 transition-colors">{subscription.customer?.email || '—'}</p>
               </div>
               <div className="md:text-right">
-                <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wide">Status</p>
+                <p className="text-xs font-bold text-neutral-500 uppercase tracking-wide transition-colors">Status</p>
                 <div className="mt-1.5">
                   <Badge
                     content={subscription.status}
@@ -239,26 +239,26 @@ export default function SubscriptionDetailsPage() {
             {/* Plan Info */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6 pb-2">
               <div>
-                <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wide">Subscription Tier</p>
-                <p className="text-lg font-bold text-white mt-1">{subscription.plan}</p>
+                <p className="text-xs font-bold text-neutral-500 uppercase tracking-wide transition-colors">Subscription Tier</p>
+                <p className="text-lg font-bold text-neutral-900 dark:text-white mt-1 transition-colors">{subscription.plan}</p>
               </div>
               <div className="md:text-right">
-                <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wide">Recurring Amount</p>
-                <p className="text-lg font-bold text-indigo-400 mt-1">₹{subscription.amount}/month</p>
+                <p className="text-xs font-bold text-neutral-500 uppercase tracking-wide transition-colors">Recurring Amount</p>
+                <p className="text-lg font-bold text-indigo-650 dark:text-indigo-400 mt-1 transition-colors">₹{subscription.amount}/month</p>
               </div>
             </div>
 
             {/* Dates */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6 pb-2">
               <div>
-                <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wide">Activation Date</p>
-                <p className="text-sm text-neutral-300 mt-1">
+                <p className="text-xs font-bold text-neutral-500 uppercase tracking-wide transition-colors">Activation Date</p>
+                <p className="text-sm text-neutral-800 dark:text-neutral-300 mt-1 font-semibold transition-colors">
                   {subscription.startDate ? new Date(subscription.startDate).toLocaleDateString() : '—'}
                 </p>
               </div>
               <div className="md:text-right">
-                <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wide">Next Renewal Date</p>
-                <p className="text-sm text-neutral-300 mt-1">
+                <p className="text-xs font-bold text-neutral-500 uppercase tracking-wide transition-colors">Next Renewal Date</p>
+                <p className="text-sm text-neutral-800 dark:text-neutral-300 mt-1 font-semibold transition-colors">
                   {subscription.nextBillingDate ? new Date(subscription.nextBillingDate).toLocaleDateString() : '—'}
                 </p>
               </div>
@@ -281,14 +281,14 @@ export default function SubscriptionDetailsPage() {
                 <Button
                   variant="outline"
                   onClick={() => setCancelOpen(true)}
-                  className="w-full sm:w-auto text-rose-400 hover:text-rose-300 hover:bg-rose-950/10 border-rose-900/30"
+                  className="w-full sm:w-auto text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/10 border-rose-300 dark:border-rose-900/30"
                 >
                   Cancel Subscription
                 </Button>
               )}
 
               {subscription.status === 'ACTIVE' && (
-                <div className="text-xs text-emerald-400 font-semibold flex items-center gap-1.5">
+                <div className="text-xs text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1.5 transition-colors">
                   <CheckCircle size={14} />
                   Active & Active Billing Contract
                 </div>
@@ -318,8 +318,8 @@ export default function SubscriptionDetailsPage() {
           <div className="flex flex-col items-center justify-center p-4 text-center gap-4 animate-in fade-in zoom-in-95 duration-200">
             <div className={`p-3 rounded-full border ${
               notification.type === 'success'
-                ? 'bg-emerald-550/10 text-emerald-400 border-emerald-500/20'
-                : 'bg-rose-550/10 text-rose-400 border-rose-500/20 animate-bounce'
+                ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
+                : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20 animate-bounce'
             }`}>
               {notification.type === 'success' ? (
                 <CheckCircle className="h-10 w-10" />
@@ -328,8 +328,8 @@ export default function SubscriptionDetailsPage() {
               )}
             </div>
             <div>
-              <h4 className="text-base font-bold text-white">{notification.title}</h4>
-              <p className="text-sm text-neutral-400 mt-2 leading-relaxed">
+              <h4 className="text-base font-bold text-neutral-850 dark:text-white transition-colors">{notification.title}</h4>
+              <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2 leading-relaxed transition-colors">
                 {notification.message}
               </p>
             </div>

@@ -12,7 +12,7 @@ import ErrorState from '../../../components/ui/ErrorState';
 import api from '../../../services/api';
 import { Customer, Subscription, Payment } from '../../../types';
 import Link from 'next/link';
-import { ArrowLeft, Edit, CreditCard, Receipt } from 'lucide-react';
+import { ArrowLeft, Edit, CreditCard } from 'lucide-react';
 
 export default function CustomerDetailsPage() {
   const params = useParams();
@@ -75,15 +75,15 @@ export default function CustomerDetailsPage() {
   const subColumns = [
     {
       header: 'ID',
-      accessor: (row: Subscription) => <span className="text-neutral-400">#{row.id}</span>,
+      accessor: (row: Subscription) => <span className="font-semibold text-neutral-500 dark:text-neutral-400">#{row.id}</span>,
     },
     {
       header: 'Plan Tier',
-      accessor: (row: Subscription) => <span className="font-bold text-white">{row.plan}</span>,
+      accessor: (row: Subscription) => <span className="font-bold text-neutral-900 dark:text-white">{row.plan}</span>,
     },
     {
       header: 'Amount',
-      accessor: (row: Subscription) => <span>₹{row.amount}</span>,
+      accessor: (row: Subscription) => <span className="font-bold text-neutral-800 dark:text-neutral-200">₹{row.amount}</span>,
     },
     {
       header: 'Status',
@@ -103,7 +103,7 @@ export default function CustomerDetailsPage() {
     {
       header: 'Next Bill Date',
       accessor: (row: Subscription) => (
-        <span className="text-neutral-400">
+        <span className="text-neutral-550 dark:text-neutral-400 font-semibold">
           {row.nextBillingDate ? new Date(row.nextBillingDate).toLocaleDateString() : '—'}
         </span>
       ),
@@ -124,15 +124,15 @@ export default function CustomerDetailsPage() {
   const payColumns = [
     {
       header: 'Transaction ID',
-      accessor: (row: Payment) => <span className="text-neutral-400">#{row.id}</span>,
+      accessor: (row: Payment) => <span className="font-semibold text-neutral-500 dark:text-neutral-400">#{row.id}</span>,
     },
     {
       header: 'Razorpay Payment ID',
-      accessor: (row: Payment) => <span className="font-mono text-xs">{row.paymentId || '—'}</span>,
+      accessor: (row: Payment) => <span className="font-mono text-xs text-neutral-600 dark:text-neutral-400">{row.paymentId || '—'}</span>,
     },
     {
       header: 'Amount Paid',
-      accessor: (row: Payment) => <span>₹{row.amount}</span>,
+      accessor: (row: Payment) => <span className="font-bold text-neutral-800 dark:text-neutral-200">₹{row.amount}</span>,
     },
     {
       header: 'Status',
@@ -146,7 +146,7 @@ export default function CustomerDetailsPage() {
     {
       header: 'Created On',
       accessor: (row: Payment) => (
-        <span className="text-neutral-500">
+        <span className="text-neutral-550 dark:text-neutral-500 font-semibold">
           {new Date(row.createdAt).toLocaleDateString()}
         </span>
       ),
@@ -168,23 +168,23 @@ export default function CustomerDetailsPage() {
     <SidebarLayout>
       <div className="flex flex-col gap-8">
         {/* Breadcrumb back */}
-        <Link href="/customers" className="flex items-center gap-2 text-xs font-semibold text-neutral-400 hover:text-white uppercase tracking-wider transition-colors w-fit">
+        <Link href="/customers" className="flex items-center gap-2 text-xs font-semibold text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white uppercase tracking-wider transition-colors w-fit">
           <ArrowLeft size={14} />
           Back to directory
         </Link>
 
         {/* Profile Card Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-neutral-900 border border-neutral-800 rounded-3xl p-6 shadow-xl">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white dark:bg-neutral-900 border border-neutral-250 dark:border-neutral-800 rounded-3xl p-6 shadow-sm dark:shadow-xl transition-all duration-200">
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-bold text-white leading-tight">{customer.name}</h1>
+              <h1 className="text-2xl font-bold text-neutral-900 dark:text-white leading-tight transition-colors">{customer.name}</h1>
               <Badge
                 content={customer.status}
                 variant={customer.status === 'ACTIVE' ? 'success' : 'neutral'}
               />
             </div>
-            <p className="text-sm text-neutral-400">Email: {customer.email}</p>
-            <p className="text-sm text-neutral-400">Phone: {customer.phone || '—'}</p>
+            <p className="text-sm text-neutral-550 dark:text-neutral-400 font-semibold transition-colors">Email: {customer.email}</p>
+            <p className="text-sm text-neutral-555 dark:text-neutral-400 font-semibold transition-colors">Phone: {customer.phone || '—'}</p>
           </div>
           <div className="flex gap-2">
             <Link href={`/customers/${customer.id}/edit`}>

@@ -81,17 +81,17 @@ export default function EditCustomerPage() {
   return (
     <SidebarLayout>
       <div className="flex flex-col gap-6 max-w-2xl">
-        <Link href="/customers" className="flex items-center gap-2 text-xs font-semibold text-neutral-400 hover:text-white uppercase tracking-wider transition-colors w-fit">
+        <Link href="/customers" className="flex items-center gap-2 text-xs font-semibold text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white uppercase tracking-wider transition-colors w-fit">
           <ArrowLeft size={14} />
           Back to directory
         </Link>
         <div>
-          <h1 className="text-3xl font-extrabold text-white tracking-tight">Edit Customer</h1>
-          <p className="text-sm text-neutral-400 mt-1">Modify existing customer details.</p>
+          <h1 className="text-3xl font-extrabold text-neutral-900 dark:text-white tracking-tight transition-colors">Edit Customer</h1>
+          <p className="text-sm text-neutral-550 dark:text-neutral-400 mt-1 transition-colors">Modify existing customer details.</p>
         </div>
 
         {submitError && (
-          <div className="bg-rose-500/10 border border-rose-500/20 rounded-xl px-4 py-3 text-xs font-medium text-rose-450">
+          <div className="bg-rose-500/10 border border-rose-500/20 rounded-xl px-4 py-3 text-xs font-medium text-rose-605 dark:text-rose-450 transition-colors">
             {submitError}
           </div>
         )}
@@ -135,7 +135,7 @@ export default function EditCustomerPage() {
                 {...register('status')}
               />
 
-              <div className="flex justify-end gap-3 mt-4 border-t border-neutral-800/60 pt-5">
+              <div className="flex justify-end gap-3 mt-4 border-t border-neutral-200 dark:border-neutral-800/60 pt-5 transition-colors">
                 <Link href="/customers">
                   <Button type="button" variant="ghost">Cancel</Button>
                 </Link>
