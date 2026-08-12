@@ -1,3 +1,9 @@
+process.env.NODE_ENV = 'test';
+process.env.JWT_SECRET = 'test_jwt_secret_key_12345';
+process.env.RAZORPAY_KEY_ID = 'dummy_key';
+process.env.RAZORPAY_KEY_SECRET = 'dummy_secret';
+process.env.RAZORPAY_WEBHOOK_SECRET = 'mock_secret';
+
 import request from 'supertest';
 import app from '../src/app';
 import sequelize from '../src/config/database';
@@ -12,13 +18,6 @@ describe('Technical Assessment Integration Tests', () => {
   let testOrderId: string;
 
   beforeAll(async () => {
-    // Force test environment
-    process.env.NODE_ENV = 'test';
-    process.env.JWT_SECRET = 'test_jwt_secret_key_12345';
-    process.env.RAZORPAY_KEY_ID = 'dummy_key';
-    process.env.RAZORPAY_KEY_SECRET = 'dummy_secret';
-    process.env.RAZORPAY_WEBHOOK_SECRET = 'mock_secret';
-
     // Clear and build DB
     await sequelize.sync({ force: true });
 

@@ -49,7 +49,7 @@ export default function LoginPage() {
       } else {
         router.push("/dashboard");
       }
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
       setError(
         err.response?.data?.message ||
@@ -84,11 +84,6 @@ export default function LoginPage() {
           </div>
 
           <div className="max-w-xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-neutral-250 dark:border-white/[0.08] bg-white dark:bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-neutral-600 dark:text-neutral-300 backdrop-blur shadow-sm dark:shadow-none transition-colors">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-              Subscription management made simple
-            </div>
-
             <h1 className="text-4xl font-semibold leading-[1.1] tracking-[-0.04em] text-neutral-900 dark:text-white xl:text-6xl">
               Manage subscriptions.
               <br />
@@ -122,7 +117,8 @@ export default function LoginPage() {
           </div>
 
           <p className="text-xs text-neutral-450 dark:text-neutral-600">
-            © {new Date().getFullYear()} Subcription Management. All rights reserved.
+            © {new Date().getFullYear()} Subcription Management. All rights
+            reserved.
           </p>
         </section>
 
@@ -135,17 +131,7 @@ export default function LoginPage() {
 
           <div className="relative z-10 w-full max-w-[470px]">
             {/* Top mini badge */}
-            <div className="mb-6 flex justify-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-neutral-250 dark:border-white/[0.08] bg-white/90 dark:bg-white/[0.035] px-4 py-2 shadow-sm backdrop-blur-xl transition-colors">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                </span>
-                <span className="text-[11px] font-bold tracking-wide text-neutral-500 dark:text-neutral-400">
-                  Secure workspace
-                </span>
-              </div>
-            </div>
+            <div className="mb-6 flex justify-center"></div>
 
             {/* Login Card */}
             <div
@@ -406,7 +392,6 @@ export default function LoginPage() {
               </div>
               <span className="h-3 w-px bg-neutral-300 dark:bg-white/10" />
               <div className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 Systems operational
               </div>
               <span className="h-3 w-px bg-neutral-300 dark:bg-white/10" />
